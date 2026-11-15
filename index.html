@@ -1,103 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sanxing Wang - Game Developer & Designer</title>
-    <link rel="stylesheet" href="css/styles.css?v=20260817-ui-pass">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="js/style-init.js?v=20261029-fx4"></script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sanxing Wang — game developer and designer. Selected games, experiments, and notes on making interactive experiences.">
+<meta name="theme-color" content="#f5f2eb"><title>Sanxing Wang — Game Developer & Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/theme.css?v=20261029"><script src="js/i18n-embedded.js?v=20261029" defer></script><script src="js/motion.js?v=20261029" defer></script>
+<link rel="stylesheet" href="css/halloween.css?v=20261029"><link rel="stylesheet" href="css/style-menu.css?v=20261029"><script src="js/style-menu.js?v=20261029-fx4" defer></script>
 </head>
-<body>
-    <header class="header snap-section" id="home">
-        <nav class="navbar">
-            <div class="nav-container">
-                <a href="#" class="logo" id="site-logo"><span class="red-cap">S</span>anxing <span class="red-cap">W</span>ang</a>
-                <ul class="nav-menu">
-                    <li><a href="#about" data-i18n="nav.about">About</a></li>
-                    <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
-                    <li><a href="blog.html">Blog</a></li>
-                    <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
-                    <li><a href="#" id="language-toggle" data-i18n="nav.languageToggle" aria-label="Switch language">中文</a></li>
-                </ul>
-            </div>
-        </nav>
-
-        <section class="hero">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <h1 class="hero-title">
-                        <span class="title-upper">G</span>ame
-                        <span class="title-upper">D</span>eveloper &
-                        <span class="title-upper">D</span>esigner
-                    </h1>
-                    <p data-i18n="hero.description">I create interactive experiences that challenge and inspire. Currently studying Game Design and Development at RIT.</p>
-                    <div class="hero-links">
-                        <a href="#projects" class="btn btn-primary" data-i18n="hero.viewProjects">View Projects</a>
-                        <a href="#contact" class="btn btn-secondary" data-i18n="hero.getInTouch">Get in Touch</a>
-                    </div>
-                </div>
-                <div class="hero-side-card">
-                    <img src="images/myImage.jpg" alt="Sanxing Wang portrait" class="hero-profile-image">
-                    <p class="hero-about-label" data-i18n="about.title">About Me</p>
-                </div>
-            </div>
-        </section>
-    </header>
-
-    <main>
-        <nav class="section-indicator" aria-label="Section progress">
-            <a href="#home" class="dot active" data-section="home" aria-label="Go to Home"></a>
-            <a href="#about" class="dot" data-section="about" aria-label="Go to About"></a>
-            <a href="#projects" class="dot" data-section="projects" aria-label="Go to Featured Projects"></a>
-        </nav>
-
-        <section class="about snap-section" id="about">
-            <div class="about-container">
-                <img src="images/myImage.jpg" alt="Sanxing Wang" class="about-image">
-                <h2 data-i18n="about.title">About Me</h2>
-                <p class="about-summary" data-i18n="about.p1">I'm currently pursuing a Bachelor of Science in Game Design and Development at the Rochester Institute of Technology (RIT), with an anticipated graduation in May 2027. My coursework includes Game Development Algorithms, Problem Solving, Interactive Media, 2D Animation, and Web Technology.</p>
-                <div class="social-links">
-                    <a href="https://www.linkedin.com/in/sanxingwang/" target="_blank">LinkedIn</a>
-                    <a href="https://github.com/robinwang2" target="_blank">GitHub</a>
-                    <a href="mailto:sw2816@g.rit.edu">Email</a>
-                </div>
-            </div>
-        </section>
-
-        <section class="projects snap-section" id="projects">
-            <div class="projects-container">
-                <h2 data-i18n="projects.title">Featured project</h2>
-                <div class="project-tile-grid" id="project-tile-grid">
-                    <a class="project-tile" href="project2.html"><span class="project-tile-thumb"><img src="images/project2.jpg" alt="Dualing Driver"></span><span class="project-tile-caption"><span class="project-tile-title">Dualing Driver</span><span class="project-tile-role">Unity (C#) · Player control systems</span></span></a>
-                    <a class="project-tile" href="project5.html"><span class="project-tile-thumb"><img src="images/project5.jpg" alt="Auto Robot"></span><span class="project-tile-caption"><span class="project-tile-title">Auto Robot</span></span></a>
-                    <a class="project-tile" href="project7.html"><span class="project-tile-thumb"><img src="images/project7.png" alt="There Are No Flowers"></span><span class="project-tile-caption"><span class="project-tile-title">There Are No Flowers</span></span></a>
-                    <a class="project-tile" href="project8.html"><span class="project-tile-thumb"><img src="images/project8.png" alt="U Are Fired"></span><span class="project-tile-caption"><span class="project-tile-title">U Are Fired</span></span></a>
-                    <a class="project-tile" href="project9.html"><span class="project-tile-thumb"><img src="images/Doubledresden.png" alt="Double Dresden"></span><span class="project-tile-caption"><span class="project-tile-title">Double Dresden</span></span></a>
-                    <a class="project-tile" href="project10.html"><span class="project-tile-thumb"><img src="images/trench-wisperer.png" alt="TrenchWhisperer"></span><span class="project-tile-caption"><span class="project-tile-title">TrenchWhisperer</span></span></a>
-                </div>
-            </div>
-        </section>
-
-        <section class="contact snap-section" id="contact">
-            <div class="contact-container">
-                <h2 data-i18n="contact.title">Get in Touch</h2>
-                <p data-i18n="contact.description">Interested in collaborating or learning more about my work?</p>
-                <div class="contact-links">
-                    <a href="mailto:sw2816@g.rit.edu" class="btn btn-primary" data-i18n="contact.sendEmail">Send Email</a>
-                    <a href="https://www.linkedin.com/in/sanxingwang/" target="_blank" class="btn btn-secondary">LinkedIn</a>
-                    <a href="https://github.com/robinwang2" target="_blank" class="btn btn-secondary">GitHub</a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="footer">
-        <p data-i18n="footer.copyright">&copy; 2025 Sanxing Wang. All rights reserved.</p>
-    </footer>
-
-    <script src="js/i18n-embedded.js?v=20260609-refactor" defer></script>
-    <script src="js/scroll-indicator.js" defer></script>
-</body>
-</html>
+<body class="portfolio">
+<a class="skip-link" href="#main" data-zh="跳至主要内容" data-en="Skip to content">Skip to content</a><div class="reading-progress" aria-hidden="true"></div>
+<header class="site-nav"><a class="brand" href="#home" aria-label="Sanxing Wang home"><span class="brand-mark" aria-hidden="true">sw<span>✳</span></span><span class="brand-name">SANXING<br>WANG</span></a><nav aria-label="Main navigation"><a href="#projects" data-i18n="nav.projects">Projects</a><a href="#about" data-i18n="nav.about">About</a><a href="blog.html" data-zh="手记" data-en="Journal">Journal</a><a href="#contact" data-i18n="nav.contact">Contact</a><a href="#" id="language-toggle" data-i18n="nav.languageToggle" aria-label="Switch language">中文</a></nav></header>
+<main id="main">
+<section class="hero-section shell" id="home"><div class="hero-copy"><p class="eyebrow hero-enter"><span class="status-dot"></span><span data-zh="游戏开发者 · 设计师" data-en="GAME DEVELOPER · DESIGNER">GAME DEVELOPER · DESIGNER</span></p><h1 class="display-title hero-enter"><span>Design.</span><span>Build.</span><span class="accent-word">Play.</span></h1><p class="hero-description hero-enter" data-i18n="hero.description">I create interactive experiences that challenge and inspire. Currently studying Game Design and Development at RIT.</p><a class="pill-button hero-enter" href="#projects"><span data-i18n="hero.viewProjects">View Projects</span><span class="button-arrow" aria-hidden="true">↗</span></a></div>
+<div class="hero-visual hero-enter"><div class="orbit-ring" aria-hidden="true"></div><span class="asterisk" aria-hidden="true">✳</span><figure class="portrait-card"><div class="portrait-top"><span>PLAYER / 01</span><span aria-hidden="true">● ● ●</span></div><img src="images/myImage.jpg" width="560" height="620" alt="Sanxing Wang" fetchpriority="high"><figcaption><div><strong data-zh="王三省" data-en="Sanxing Wang">Sanxing Wang</strong><span data-zh="用代码探索，用设计表达。" data-en="Thinking in systems. Creating through play.">Thinking in systems. Creating through play.</span></div><span class="portrait-sign" aria-hidden="true">↗</span></figcaption></figure><span class="floating-label label-unity">Unity / C#</span><span class="floating-label label-design">Ideas → Experiences</span></div>
+<div class="hero-bottom"><span data-zh="个人作品集 / 2026" data-en="SELECTED PORTFOLIO / 2026">SELECTED PORTFOLIO / 2026</span><a href="#projects"><span data-zh="向下探索" data-en="SCROLL TO EXPLORE">SCROLL TO EXPLORE</span> <span aria-hidden="true">↓</span></a></div></section>
+<div class="discipline-strip" aria-label="Creative disciplines"><span>GAME DESIGN</span><span aria-hidden="true">✳</span><span>INTERACTIVE SYSTEMS</span><span aria-hidden="true">✳</span><span>CREATIVE DEVELOPMENT</span><span aria-hidden="true">✳</span></div>
+<section class="work-section shell" id="projects"><div class="section-heading reveal"><div><p class="eyebrow"><span class="section-number">01 /</span> <span data-zh="从概念到可玩的世界" data-en="FROM CONCEPT TO PLAY">FROM CONCEPT TO PLAY</span></p><h2 data-i18n="projects.title">Selected projects</h2></div><p class="section-note" data-zh="游戏、系统与实验。每个项目，都是一次新的探索。" data-en="Games, systems, and experiments. Every project, a new possibility.">Games, systems, and experiments. Every project, a new possibility.</p></div><div class="project-tile-grid" id="project-tile-grid"></div><noscript><p><a href="project2.html">Dualing Driver</a> · <a href="project5.html">Auto Robot</a> · <a href="project7.html">There Are No Flowers</a> · <a href="project8.html">U Are Fired</a> · <a href="project9.html">Double Dresden</a> · <a href="project10.html">TrenchWhisperer</a></p></noscript></section>
+<section class="about-section" id="about"><div class="shell about-grid"><div class="reveal"><p class="eyebrow"><span class="section-number">02 /</span> <span data-zh="作品背后的人" data-en="THE PERSON BEHIND THE PIXELS">THE PERSON BEHIND THE PIXELS</span></p><h2 data-zh="好奇心驱动，\n让想法发生。" data-en="Curiosity in.\nExperiences out.">Curiosity in.<br>Experiences out.</h2><div class="about-doodle" aria-hidden="true"><span>idea</span><i>⤳</i><span>play</span><b>✳</b></div></div><div class="about-content reveal"><p class="about-summary" data-i18n="about.p1">I'm currently pursuing a Bachelor of Science in Game Design and Development at the Rochester Institute of Technology (RIT), with an anticipated graduation in May 2027. My coursework includes Game Development Algorithms, Problem Solving, Interactive Media, 2D Animation, and Web Technology.</p><div class="education-line"><span>RIT</span><div><strong data-zh="游戏设计与开发 · 理学学士" data-en="BS · Game Design & Development">BS · Game Design & Development</strong><small data-zh="预计 2027 年 5 月毕业" data-en="Expected graduation · May 2027">Expected graduation · May 2027</small></div></div><div class="skill-tags"><span>Unity / C#</span><span>Game Design</span><span>Systems & AI</span><span>Web Development</span></div><div class="text-links"><a href="https://github.com/robinwang2" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/sanxingwang/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></div></div></section>
+<section class="journal-section shell reveal"><p class="eyebrow"><span class="section-number">03 /</span> <span data-zh="思考的存档" data-en="NOTES ALONG THE WAY">NOTES ALONG THE WAY</span></p><div class="journal-row"><div><h2 data-zh="游玩之外，继续思考。" data-en="Beyond the play button.">Beyond the play button.</h2><p data-zh="关于游戏、技术与创作的观察和记录。" data-en="Thoughts on games, technology, and the creative process.">Thoughts on games, technology, and the creative process.</p></div><a class="outline-button" href="blog.html"><span data-zh="阅读手记" data-en="Read the journal">Read the journal</span><span aria-hidden="true">↗</span></a></div></section>
+<section class="contact-section" id="contact"><div class="shell reveal"><p class="eyebrow"><span class="status-dot"></span><span data-zh="下一个有趣的想法？" data-en="HAVE SOMETHING IN MIND?">HAVE SOMETHING IN MIND?</span></p><a class="contact-title" href="mailto:sw2816@g.rit.edu"><span data-zh="一起创造。" data-en="Let's make\nsomething play.">Let's make<br>something play.</span><span class="contact-arrow" aria-hidden="true">↗</span></a><div class="contact-bottom"><a href="mailto:sw2816@g.rit.edu">sw2816@g.rit.edu</a><span data-i18n="contact.description">Interested in collaborating or learning more about my work?</span></div></div></section>
+</main><footer class="site-footer shell"><span>© <span id="copyright-year">2026</span> Sanxing Wang</span><span data-zh="保持好奇，继续创造。" data-en="Stay curious. Keep creating.">Stay curious. Keep creating.</span><a href="#home"><span data-zh="回到顶部" data-en="Back to top">Back to top</span> ↑</a></footer>
+</body></html>

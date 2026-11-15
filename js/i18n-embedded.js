@@ -243,6 +243,8 @@
       const image = document.createElement('img');
       image.src = project.image;
       image.alt = projectText.title;
+      image.loading = 'lazy';
+      image.decoding = 'async';
       thumb.append(image);
 
       const caption = document.createElement('span');
@@ -275,6 +277,8 @@
     if (!project || !projectText) return;
 
     document.title = `${projectText.title} | Sanxing Wang`;
+    const heading = document.querySelector('.project-detail-title');
+    if (heading) heading.textContent = projectText.title;
 
     const image = document.querySelector('.project-detail-image');
     if (image) {

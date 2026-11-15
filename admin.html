@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hans">
 <head>
+<script src="js/style-init.js?v=20261029-fx4"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex,nofollow">
@@ -9,6 +10,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/theme.css?v=20261029">
+<link rel="stylesheet" href="css/halloween.css?v=20261029"><link rel="stylesheet" href="css/style-menu.css?v=20261029"><script src="js/style-menu.js?v=20261029-fx4" defer></script>
 </head>
 <body class="project-page-body blog-page-body">
     <header class="project-page-header blog-site-header">
@@ -22,7 +25,8 @@
         <section class="blog-hero">
             <p class="blog-kicker">Sanxing Wang</p>
             <h1>博客编辑器</h1>
-            <p>写文章、改文章。没有 Token 也能用 —— 下载 <code>.md</code> 自己提交即可。</p>
+            <p>写文章、改文章，支持预览与下载 Markdown。</p>
+            <p class="admin-note">在此编辑并提交文章，发布后可在本站博客中查看。</p>
         </section>
 
         <section class="admin-bar">
@@ -105,7 +109,7 @@
                         <input type="password" id="f-token" placeholder="github_pat_…">
                     </label>
                     <div class="admin-actions">
-                        <button type="button" id="btn-commit" class="btn btn-primary">提交并发布</button>
+                        <button type="button" id="btn-commit" class="btn btn-primary">发布到本站</button>
                         <button type="button" id="btn-forget" class="btn btn-secondary">清除 Token</button>
                     </div>
                     <p class="admin-status" id="status"></p>
