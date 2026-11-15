@@ -58,13 +58,13 @@
           languageToggle: '中文'
         },
         hero: {
-          description: 'I study Game Design and Development at RIT and currently work as a Systems Design Intern at Sohu Changyou, contributing to Tactical Graffiti (战术涂鸦).',
+          description: 'I study Game Design and Development at RIT and currently work as a Systems Design Intern at Sohu Changyou.',
           viewProjects: 'View Projects',
           getInTouch: 'Get in Touch'
         },
         about: {
           title: 'About Me',
-          p1: "I'm a Systems Design Intern at Sohu Changyou, contributing to Tactical Graffiti (战术涂鸦). My work spans systems and event design, combat configuration, and AI-assisted design tools and workflows. I'm also pursuing a Bachelor of Science in Game Design and Development at the Rochester Institute of Technology (RIT), with an anticipated graduation in May 2027."
+          p1: "I'm a Systems Design Intern at Sohu Changyou. My work spans systems and event design, combat configuration, and AI-assisted design tools and workflows. I'm also pursuing a Bachelor of Science in Game Design and Development at the Rochester Institute of Technology (RIT), with an anticipated graduation in May 2027."
         },
         projects: {
           title: 'Featured Projects',
@@ -129,13 +129,13 @@
           languageToggle: 'EN'
         },
         hero: {
-          description: '我在 RIT 学习游戏设计与开发，目前在搜狐畅游担任系统策划实习生，参与《战术涂鸦》项目。',
+          description: '我在 RIT 学习游戏设计与开发，目前在搜狐畅游担任系统策划实习生。',
           viewProjects: '查看项目',
           getInTouch: '联系我'
         },
         about: {
           title: '关于我',
-          p1: '我目前在搜狐畅游担任系统策划实习生，参与《战术涂鸦》项目，工作涉及系统与活动策划、战斗配置，以及 AI 辅助策划工具与工作流建设。同时，我在罗切斯特理工学院（RIT）攻读游戏设计与开发理学学士学位，预计 2027 年 5 月毕业。'
+          p1: '我目前在搜狐畅游担任系统策划实习生，工作涉及系统与活动策划、战斗配置，以及 AI 辅助策划工具与工作流建设。同时，我在罗切斯特理工学院（RIT）攻读游戏设计与开发理学学士学位，预计 2027 年 5 月毕业。'
         },
         projects: {
           title: '精选项目',
