@@ -1,0 +1,38 @@
+/* Shared internship content for both portfolio themes. */
+.experience-section { padding-block: 90px 20px; scroll-margin-top: 100px; }
+.experience-heading { margin-bottom: 42px; }
+.experience-kicker { margin: 0 0 18px; color: var(--muted, #b4a6b7); font-size: 11px; letter-spacing: .12em; }
+.experience-heading h2 { margin: 0; font: 600 clamp(32px, 4.5vw, 56px)/1.2 Syne, Inter, sans-serif; letter-spacing: -.035em; }
+.experience-entry { border-top: 2px solid var(--red, #ecaa69); padding-top: 30px; }
+.experience-meta { display: flex; justify-content: space-between; gap: 24px; align-items: start; }
+.experience-meta h3 { margin: 0; font-size: clamp(25px, 3vw, 36px); font-weight: 600; line-height: 1.3; letter-spacing: -.025em; }
+.experience-role { margin: 8px 0 0; font-size: 16px; line-height: 1.5; }
+.experience-date { margin: 8px 0 0; color: var(--muted, #b4a6b7); font-size: 13px; white-space: nowrap; }
+.experience-project { margin: 22px 0 30px; color: var(--muted, #b4a6b7); font-size: 14px; line-height: 1.6; }
+.experience-details { list-style: none; margin: 0; padding: 0; }
+.experience-row { display: grid; grid-template-columns: minmax(170px, .8fr) 2fr; gap: 42px; padding: 25px 0; border-top: 1px solid var(--line, #443443); }
+.experience-row h4 { margin: 3px 0 0; font-size: 16px; font-weight: 600; line-height: 1.55; }
+.experience-row p { margin: 0; color: var(--muted, #b4a6b7); font-size: 15px; line-height: 1.9; overflow-wrap: break-word; }
+.haunted-home .experience-heading h2 { font-family: var(--serif); font-size: clamp(39px, 5vw, 65px); font-weight: 500; letter-spacing: -.02em; }
+.haunted-home .experience-entry { border-top-color: var(--pumpkin); }
+.haunted-home .experience-meta h3 { color: var(--cream); font-family: var(--serif); font-size: 38px; }
+.haunted-home .experience-role { color: var(--pumpkin); }
+.haunted-home .experience-kicker { color: var(--pumpkin); }
+@media (max-width: 760px) {
+  .experience-section { padding-block: 58px 8px; }
+  .experience-heading { margin-bottom: 28px; }
+  .experience-meta { flex-direction: column; gap: 10px; }
+  .experience-date { margin: 0; }
+  .experience-row { grid-template-columns: 1fr; gap: 10px; padding: 23px 0; }
+  .experience-row p { font-size: 14px; }
+  .site-nav nav { flex-wrap: wrap; justify-content: flex-end; row-gap: 7px; }
+}
+@media (max-width: 520px) {
+  .haunted-home .experience-section { scroll-margin-top: 90px; }
+  .night-rail nav { gap: 10px; }
+  .night-rail nav b { font-size: 8px; }
+}
+@media print {
+  .experience-section { padding-block: 25px; }
+  .experience-row { break-inside: avoid; }
+}
