@@ -9,6 +9,12 @@
         external: true
       },
       {
+        id: 'tycoon',
+        page: 'model-mogul.html',
+        image: 'images/model-mogul.jpg',
+        actionHref: 'games/model-mogul.html'
+      },
+      {
         id: 'project2',
         page: 'project2.html',
         image: 'images/project2.jpg',
@@ -82,6 +88,14 @@
             description: 'When a country adopts a Council Republic in Victoria 3, a line of fire spreads from the center of the map. As it reaches the resource bar, sidebar and clock, their blue-gray panels give way to deep red enamel and brass. Resource values keep updating and the controls stay in place. With the Country Dynamic interface theme selected, the new finish lasts until the country changes government again.',
             action: 'View on Steam Workshop',
             skills: ['Victoria 3 mod', 'UI design', 'Government-triggered effects', 'Animated materials']
+          },
+          tycoon: {
+            title: "Model Mogul",
+            description: "Start an AI company in Shenzhen or the Bay Area. Each month, you decide how much runway to spend on engineers and compute, and whether to train your own model or build a product on someone else’s API.",
+            status: "Development ended",
+            note: "I stopped developing Model Mogul after finding another game built around the same idea of running an AI startup. This HTML version is still playable.",
+            action: "Play in browser",
+            skills: ["Management simulation", "Economy design", "Event design"]
           },
           project2: {
             title: 'Dualing Driver',
@@ -159,6 +173,14 @@
             description: '在《维多利亚 3》里建立委员会共和制时，一道火线从地图中央向外烧开。火线扫过顶栏、侧栏和时钟时，原来的蓝灰面板逐段变成深红搪瓷，露出黄铜镶边。资源数字继续刷新，按钮也留在玩家熟悉的位置。选用「国家动态」界面主题后，这套材质会一直保留到国家退出委员会共和制。',
             action: '前往 Steam 创意工坊',
             skills: ['维多利亚 3 Mod', '界面设计', '政体事件触发', '动态材质']
+          },
+          tycoon: {
+            title: "大模型大亨",
+            description: "在深圳或湾区开一家 AI 公司。每个月，你要看着账上的钱，决定招多少人、租多少显卡，以及是训练自己的模型，还是调用别人的 API 做产品。",
+            status: "已停止开发",
+            note: "后来我发现，另一款游戏也把经营 AI 创业公司作为核心玩法。我决定让《大模型大亨》的开发停在这里，保留这个 HTML 版本供大家试玩。",
+            action: "在浏览器中试玩",
+            skills: ["经营模拟", "经济系统设计", "事件设计"]
           },
           project2: {
             title: '斗杀驾驶员',
@@ -278,7 +300,7 @@
       if (Array.isArray(projectText.skills) && projectText.skills.length) {
         const role = document.createElement('span');
         role.className = 'project-tile-role';
-        role.textContent = projectText.skills.slice(0, 2).join(' · ');
+        role.textContent = [...projectText.skills.slice(0, 2), projectText.status].filter(Boolean).join(' · ');
         caption.append(role);
       }
 

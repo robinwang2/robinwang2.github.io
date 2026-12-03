@@ -50,7 +50,7 @@
     document.querySelector('#file-number').textContent = `FILE ${String(selected + 1).padStart(2,'0')} / ${String(projects.length).padStart(2, '0')}`;
     const image = document.querySelector('#archive-image'); image.src = project.image; image.alt = text.title;
     document.querySelector('#archive-title').textContent = text.title;
-    document.querySelector('#archive-description').textContent = text.description;
+    document.querySelector('#archive-description').textContent = [text.description, text.note].filter(Boolean).join(' ');
     document.querySelector('#archive-category').textContent = text.skills[0];
     document.querySelector('#archive-link').href = project.page;
     document.querySelector('#archive-skills').replaceChildren(...text.skills.slice(1,4).map(skill => { const span = document.createElement('span'); span.textContent = skill; return span; }));
