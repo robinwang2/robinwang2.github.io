@@ -2,6 +2,13 @@
   const SITE_DATA = {
     projects: [
       {
+        id: 'embers',
+        page: 'revolution-in-embers.html',
+        image: 'images/embers-cover.png',
+        actionHref: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3850006137',
+        external: true
+      },
+      {
         id: 'project2',
         page: 'project2.html',
         image: 'images/project2.jpg',
@@ -70,6 +77,12 @@
           title: 'Featured Projects',
           back: '← Back to Projects',
           skillsTitle: 'technical skill:',
+          embers: {
+            title: 'Revolution in Embers',
+            description: 'When a country adopts a Council Republic in Victoria 3, a line of fire spreads from the center of the map. As it reaches the resource bar, sidebar and clock, their blue-gray panels give way to deep red enamel and brass. Resource values keep updating and the controls stay in place. With the Country Dynamic interface theme selected, the new finish lasts until the country changes government again.',
+            action: 'View on Steam Workshop',
+            skills: ['Victoria 3 mod', 'UI design', 'Government-triggered effects', 'Animated materials']
+          },
           project2: {
             title: 'Dualing Driver',
             description: 'Dualing Driver is an arcade-style multiplayer shooter focused on fast-paced combat and precise bullet control. I was responsible for implementing and tuning the core movement and combat systems. By improving hit detection and gameplay feedback, I strengthened combat readability and input responsiveness, while also contributing to map pacing and match-length balance.',
@@ -141,6 +154,12 @@
           title: '精选项目',
           back: '← 返回项目',
           skillsTitle: '技术技能:',
+          embers: {
+            title: '烬火革命',
+            description: '在《维多利亚 3》里建立委员会共和制时，一道火线从地图中央向外烧开。火线扫过顶栏、侧栏和时钟时，原来的蓝灰面板逐段变成深红搪瓷，露出黄铜镶边。资源数字继续刷新，按钮也留在玩家熟悉的位置。选用「国家动态」界面主题后，这套材质会一直保留到国家退出委员会共和制。',
+            action: '前往 Steam 创意工坊',
+            skills: ['维多利亚 3 Mod', '界面设计', '政体事件触发', '动态材质']
+          },
           project2: {
             title: '斗杀驾驶员',
             description: '《斗杀驾驶员》是一款街机风格的多人射击游戏，专注于快节奏战斗与精准子弹控制。我负责核心移动与战斗系统的实现和调优，通过优化命中判定与反馈，提高了战斗可读性和操作响应。',

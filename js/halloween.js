@@ -1,6 +1,6 @@
 (() => {
   let selected = 0;
-  try { const value = Number(sessionStorage.getItem('halloween-file')); if (Number.isInteger(value) && value >= 0 && value < 6) selected = value; } catch {}
+  try { const value = Number(sessionStorage.getItem('halloween-file')); if (Number.isInteger(value) && value >= 0 && value < window.SITE_DATA.projects.length) selected = value; } catch {}
   let motion = true;
   try { motion = localStorage.getItem('halloween-motion') !== 'off'; } catch {}
   const isZh = () => document.documentElement.lang.startsWith('zh');
@@ -47,7 +47,7 @@
       tabs.append(button);
     });
     const project = projects[selected], text = translations.projects[project.id];
-    document.querySelector('#file-number').textContent = `FILE ${String(selected + 1).padStart(2,'0')} / 06`;
+    document.querySelector('#file-number').textContent = `FILE ${String(selected + 1).padStart(2,'0')} / ${String(projects.length).padStart(2, '0')}`;
     const image = document.querySelector('#archive-image'); image.src = project.image; image.alt = text.title;
     document.querySelector('#archive-title').textContent = text.title;
     document.querySelector('#archive-description').textContent = text.description;
