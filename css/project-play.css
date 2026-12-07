@@ -1,0 +1,32 @@
+.project-tile-details {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-tile-play {
+  display: inline-flex;
+  align-items: center;
+  gap: .55em;
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 7px 17px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: var(--ink);
+  font: 600 14px/1.25 Inter, system-ui, sans-serif;
+  text-decoration: none;
+}
+
+.project-tile-play::before {
+  content: "";
+  width: 0;
+  height: 0;
+  border-block: .35em solid transparent;
+  border-inline-start: .52em solid currentColor;
+}
+
+.project-tile-play:is(:hover, :focus-visible) {
+  color: var(--paper);
+  background: var(--ink);
+}

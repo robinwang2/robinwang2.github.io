@@ -18,8 +18,8 @@
         id: 'project2',
         page: 'project2.html',
         image: 'images/project2.jpg',
-        actionHref: 'download/Dualing_Drivers_V1.1.zip',
-        download: true
+        actionHref: 'games/dualing-drivers/',
+        playable: true
       },
       {
         id: 'project5',
@@ -46,8 +46,8 @@
         id: 'project9',
         page: 'project9.html',
         image: 'images/Doubledresden.png',
-        actionHref: 'download/doubleDresden.zip',
-        download: true
+        actionHref: 'games/double-dresden/',
+        playable: true
       },
       {
         id: 'project10',
@@ -100,8 +100,8 @@
           project2: {
             title: 'Dualing Driver',
             description: 'Dualing Driver is an arcade-style multiplayer shooter focused on fast-paced combat and precise bullet control. I was responsible for implementing and tuning the core movement and combat systems. By improving hit detection and gameplay feedback, I strengthened combat readability and input responsiveness, while also contributing to map pacing and match-length balance.',
-            action: 'Download Build',
-            skills: ['Unity (C#)', 'Player control systems', 'Combat feedback optimization', 'Multiplayer balance design', 'Rapid prototyping']
+            action: 'Play online',
+            skills: ['MonoGame (C#)', 'Player control systems', 'Combat feedback optimization', 'Multiplayer balance design', 'Rapid prototyping']
           },
           project5: {
             title: 'Auto Robot',
@@ -124,7 +124,7 @@
           project9: {
             title: 'Double Dresden',
             description: 'Double Dresden is a course team project: a point-and-click detective puzzle game adapted from an instructor-provided IP. I collaborated on the core puzzle flow, designed the clue JSON structure, implemented about 30% of the remaining interactions, and hosted playtests by writing questionnaires and guiding sessions. Across five staged evaluations, player feedback on UI function recognition and interaction experience showed a clear upward trend.',
-            action: 'Download Installer',
+            action: 'Play online',
             skills: ['Puzzle flow design', 'Clue JSON structure', 'Interaction implementation', 'Questionnaire design', 'Playtest hosting']
           },
           project10: {
@@ -185,8 +185,8 @@
           project2: {
             title: '斗杀驾驶员',
             description: '《斗杀驾驶员》是一款街机风格的多人射击游戏，专注于快节奏战斗与精准子弹控制。我负责核心移动与战斗系统的实现和调优，通过优化命中判定与反馈，提高了战斗可读性和操作响应。',
-            action: '下载游戏',
-            skills: ['Unity (C#)', '玩家控制系统', '战斗反馈优化', '多人平衡设计', '快速原型开发']
+            action: '在线玩',
+            skills: ['MonoGame (C#)', '玩家控制系统', '战斗反馈优化', '多人平衡设计', '快速原型开发']
           },
           project5: {
             title: '自动机器人',
@@ -209,7 +209,7 @@
           project9: {
             title: '双重德累斯顿',
             description: '《The Dresden Files: Double Dresden》是学校小组合作开发的点击式侦探解谜游戏，基于课程教师提供的 IP 改编。我协同团队设计并实现核心解谜流程，负责线索 JSON 文件结构设计和约 30% 交互内容开发，同时撰写每次游玩测试的问卷并主持测试。累计五次阶段性测试中，玩家对 UI 元素功能认知与交互体验的反馈评分持续上升。',
-            action: '下载安装包',
+            action: '在线玩',
             skills: ['解谜流程设计', '线索 JSON 结构', '交互开发', '问卷设计', '测试主持']
           },
           project10: {
@@ -275,7 +275,7 @@
       if (!projectText) return;
 
       const link = document.createElement('a');
-      link.className = 'project-tile';
+      link.className = project.playable ? 'project-tile-details' : 'project-tile';
       link.href = project.page;
 
       const thumb = document.createElement('span');
@@ -305,7 +305,19 @@
       }
 
       link.append(thumb, caption);
-      grid.append(link);
+      if (project.playable) {
+        const tile = document.createElement('article');
+        tile.className = 'project-tile';
+        const play = document.createElement('a');
+        play.className = 'project-tile-play';
+        play.href = project.actionHref;
+        play.textContent = projectText.action;
+        play.setAttribute('aria-label', `${projectText.title} · ${projectText.action}`);
+        tile.append(link, play);
+        grid.append(tile);
+      } else {
+        grid.append(link);
+      }
     });
   };
 

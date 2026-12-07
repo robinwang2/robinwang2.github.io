@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="./"><title>Dualing Drivers</title>
+<style>*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#151515;color:#fff;font:16px system-ui}#canvasHolder,#app{height:100dvh;display:grid;place-items:center}canvas{display:block;touch-action:none;image-rendering:pixelated;outline:none}#message{position:fixed;top:.5em;left:50%;transform:translateX(-50%);background:#212121;padding:.7em 1.1em;border:1px solid #aaa;border-radius:.4em;max-width:90vw}#message:empty{display:none}</style></head><body>
+<div id="app" role="main">Loading Dualing Drivers…</div><div id="message" role="status"></div>
+    <script src="_content/nkast.Wasm.Dom/js/JSObject.8.0.2.js"></script>
+    <script src="_content/nkast.Wasm.Dom/js/Window.8.0.2.js"></script>
+    <script src="_content/nkast.Wasm.Dom/js/Document.8.0.2.js"></script>
+    <script src="_content/nkast.Wasm.Dom/js/Navigator.8.0.2.js"></script>
+    <script src="_content/nkast.Wasm.Dom/js/Gamepad.8.0.2.js"></script>
+    <script src="_content/nkast.Wasm.Dom/js/Media.8.0.2.js"></script>
+    <script src="_content/nkast.Wasm.XHR/js/XHR.8.0.2.js"></script>
+    <script src="_content/nkast.Wasm.Canvas/js/Canvas.8.0.2.js"></script>
+    <script src="_content/nkast.Wasm.Canvas/js/CanvasGLContext.8.0.2.js"></script>
+    <script src="_content/nkast.Wasm.Audio/js/Audio.8.0.2.js"></script>
+<script src="runtime.js"></script><script src="host.js"></script><script src="_framework/blazor.webassembly.js" autostart="false"></script><script>startDrivers().catch(showGameError);</script>
+</body></html>
