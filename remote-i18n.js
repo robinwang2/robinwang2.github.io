@@ -23,13 +23,6 @@
         download: true
       },
       {
-        id: 'project8',
-        page: 'project8.html',
-        image: 'images/project8.png',
-        actionHref: 'https://photoer.itch.io/you-are-fired',
-        external: true
-      },
-      {
         id: 'project9',
         page: 'project9.html',
         image: 'images/Doubledresden.png',
@@ -87,12 +80,6 @@
             description: 'There Are No Flowers On The Graves Of Sailors is an original tabletop strategy game centered on ship-to-ship combat. As a system and numerical designer, I designed ship attributes, skill effects, combat values, and helped restructure the rules when early tests showed that the first version was too complex for new players. Through repeated playtests, rule rewrites, and balance iteration, the revised version reduced the average rules-learning time by nearly 20 minutes while preserving hidden information, unit variety, and dice-driven uncertainty.',
             action: 'Download Design Doc',
             skills: ['System design', 'Numerical balance', 'Rule simplification', 'Playtest facilitation', 'Tabletop strategy design']
-          },
-          project8: {
-            title: 'U Are Fired',
-            description: 'U Are Fired is a time-limited Game Jam project: a top-down roguelike shooter themed around workplace pressure. I managed project progress, clarified feature priorities and stage goals, implemented the main menu and core UI, and wrote the design documentation that organized gameplay rules, system requirements, and production tasks. The team delivered a runnable prototype with a basic combat loop, UI flow, and thematic presentation within the jam schedule.',
-            action: 'View on itch.io',
-            skills: ['Project management', 'Game design documentation', 'UI implementation', 'Scope control', 'Game jam production']
           },
           project9: {
             title: 'Double Dresden',
@@ -158,12 +145,6 @@
             description: 'ãThere Are No Flowers On The Graves Of Sailorsãæ¯ä¸æ¬¾ä»¥è°è¹å¯¹æä¸ºæ ¸å¿çååç­ç¥æ¡æ¸¸ãææä»»ç³»ç»ç­åä¸æ°å¼ç­åï¼è´è´£è¹åªå±æ§ãæè½ææä¸æææ°å¼è®¾è®¡ãé¡¹ç®ä¸­æéå¯¹æ©æè§åè¿äºå¤æãæ°ç©å®¶çè§£ææ¬é«çé®é¢ï¼ä¸ä¸»ç­åå±åæ¨è¿ç³»ç»éæï¼ä¸»å¯¼è§åç®åãè§åææ¬éåä¸æ ¸å¿æµç¨æ¢³çãç»è¿å¤è½®ç©å®¶æµè¯ä¸æ°å¼è°æ´ï¼æ¹çåç©å®¶å¹³åçæè§åæ¶é¿è¾åå§çæ¬ç¼©ç­è¿ 20 åéï¼åæ¶ä¿çäºä¿¡æ¯éèãåä½å·®å¼ä¸éæºå¤å®å¸¦æ¥çç­ç¥æ·±åº¦ã',
             action: 'ä¸è½½è®¾è®¡ææ¡£',
             skills: ['ç³»ç»ç­å', 'æ°å¼ç­å', 'è§åç®å', 'ç©å®¶æµè¯ä¸»æ', 'æ¡æ¸¸ç­ç¥è®¾è®¡']
-          },
-          project8: {
-            title: 'ä½ è¢«å¼é¤äº',
-            description: 'ãU Are Firedãæ¯ä¸æ¬¾ Game Jam éæ¶å¼åä½åï¼æ¯ä»¥âèåºååâä¸ºä¸»é¢çä¿¯è§è§ Roguelike å°å»æ¸¸æãæè´è´£é¡¹ç®ä¸»æä¸è¿åº¦æ¨è¿ï¼åè°å¢éæç¡®å¼åç®æ ãåè½ä¼åçº§ä¸é¶æ®µä»»å¡ï¼åæ¶å®æä¸»èåååºç¡ UI çè®¾è®¡ä¸å®æ½ï¼å¹¶æ°åé¡¹ç®ç­åææ¡£ï¼æ´çç©æ³è®¾å®ãç³»ç»è§åä¸å¼åéæ±ãé¡¹ç®å¨ Game Jam å¨æåå®æäºå¯è¿è¡çæ¬ï¼åå«åºç¡ææå¾ªç¯ãUI æµç¨åä¸»é¢åäºæ°å´ã',
-            action: 'åå¾ itch.io',
-            skills: ['é¡¹ç®ç®¡ç', 'ç­åææ¡£æ°å', 'UI å®æ½', 'èå´æ§å¶', 'Game Jam å¼å']
           },
           project9: {
             title: 'åéå¾·ç´¯æ¯é¡¿',

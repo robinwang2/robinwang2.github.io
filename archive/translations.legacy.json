@@ -42,12 +42,6 @@
         "action": "Download Design Doc",
         "skills": ["System design", "Numerical balance", "Rule simplification", "Playtest facilitation", "Tabletop strategy design"]
       },
-      "project8": {
-        "title": "U Are Fired",
-        "description": "U Are Fired is a time-limited Game Jam project: a top-down roguelike shooter themed around workplace pressure. I managed project progress, clarified feature priorities and stage goals, implemented the main menu and core UI, and wrote the design documentation that organized gameplay rules, system requirements, and production tasks. The team delivered a runnable prototype with a basic combat loop, UI flow, and thematic presentation within the jam schedule.",
-        "action": "View on itch.io",
-        "skills": ["Project management", "Game design documentation", "UI implementation", "Scope control", "Game jam production"]
-      },
       "project9": {
         "title": "Double Dresden",
         "description": "Double Dresden is a course team project: a point-and-click detective puzzle game adapted from an instructor-provided IP. I collaborated on the core puzzle flow, designed the clue JSON structure, implemented about 30% of the remaining interactions, and hosted playtests by writing questionnaires and guiding sessions. Across five staged evaluations, player feedback on UI function recognition and interaction experience showed a clear upward trend.",
@@ -112,12 +106,6 @@
         "description": "《There Are No Flowers On The Graves Of Sailors》是一款以舰船对抗为核心的原创策略桌游。我担任系统策划与数值策划，负责船只属性、技能效果与战斗数值设计。项目中期针对早期规则过于复杂、新玩家理解成本高的问题，与主策划共同推进系统重构，主导规则简化、规则文本重写与核心流程梳理。经过多轮玩家测试与数值调整，改版后玩家平均熟悉规则时长较初始版本缩短近 20 分钟，同时保留了信息隐藏、单位差异与随机判定带来的策略深度。",
         "action": "下载设计文档",
         "skills": ["系统策划", "数值策划", "规则简化", "玩家测试主持", "桌游策略设计"]
-      },
-      "project8": {
-        "title": "你被开除了",
-        "description": "《U Are Fired》是一款 Game Jam 限时开发作品，是以“职场压力”为主题的俯视角 Roguelike 射击游戏。我负责项目主持与进度推进，协调团队明确开发目标、功能优先级与阶段任务，同时完成主菜单和基础 UI 的设计与实施，并撰写项目策划文档，整理玩法设定、系统规则与开发需求。项目在 Game Jam 周期内完成了可运行版本，包含基础战斗循环、UI 流程和主题叙事氛围。",
-        "action": "前往 itch.io",
-        "skills": ["项目管理", "策划文档撰写", "UI 实施", "范围控制", "Game Jam 开发"]
       },
       "project9": {
         "title": "双重德累斯顿",
