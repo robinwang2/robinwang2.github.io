@@ -53,8 +53,8 @@
         id: 'project10',
         page: 'project10.html',
         image: 'images/trench-wisperer.png',
-        actionHref: 'https://drive.google.com/file/d/1tZpWRgrIJ2ZIEmTH7ugCgXvsaNSVY-13/view?usp=sharing',
-        external: true
+        actionHref: 'games/trench-whisperer/',
+        playable: true
       }
     ],
     translations: {
@@ -130,7 +130,7 @@
           project10: {
             title: 'TrenchWhisperer',
             description: "TrenchWhisperer is a Unity AI text role-playing game exploring how LLM and RAG systems can support narrative interaction, character dialogue, and dynamic feedback. As lead designer and developer, I designed the core loop, built the RAG knowledge retrieval logic, implemented a suspicion-based dynamic evaluation system, and integrated both local model deployment and cloud API options in Unity. The prototype connects prompt engineering, AI-generated dialogue, and playable in-game content into a working production pipeline.",
-            action: 'Download Build',
+            action: 'Play online',
             skills: ['Unity (C#)', 'LLM local deployment', 'RAG retrieval logic', 'Suspicion evaluation system', 'Prompt engineering pipeline']
           }
         },
@@ -215,7 +215,7 @@
           project10: {
             title: 'TrenchWhisperer',
             description: '《TrenchWhisperer》是一款基于 Unity 开发的 AI 文字角色扮演游戏，探索 LLM 与 RAG 技术在游戏叙事、角色交互与动态反馈中的落地应用。我担任主策划与开发，负责核心玩法设计、RAG 知识库检索逻辑搭建、“怀疑度”动态判定系统设计，以及本地模型部署与云端 API 调用两种运行模式的集成。项目打通了从 Prompt Engineering 到游戏内容生成与落地的基础生产链路。',
-            action: '下载游戏',
+            action: '在线玩',
             skills: ['Unity (C#)', 'LLM 本地部署', 'RAG 检索逻辑', '怀疑度动态判定', 'Prompt Engineering 流程']
           }
         },

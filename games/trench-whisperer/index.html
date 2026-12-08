@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer"><title>TrenchWhisperer · Browser edition</title>
+  <link rel="stylesheet" href="style.css">
+</head><body data-scene="start">
+<main>
+  <header><a href="../../project10.html" id="back">← Project</a><button id="lang" type="button">中文</button></header>
+  <div id="start" class="stage">
+    <section class="card start-card">
+      <h1>TrenchWhisperer</h1>
+      <p id="intro">Germany, 1945. Otto Weiss is listening from the other side. Can you earn his trust and bring his men home?</p>
+      <button class="cta" id="local">Start with a browser model</button>
+      <p class="fine" id="local-note">The browser edition uses Qwen2.5 0.5B and BGE. First visit downloads 458 MB. A recent desktop browser is recommended. Dialogue runs on your device.</p>
+      <details id="service"><summary id="service-label">Use my own model service</summary>
+        <form id="online">
+          <label><span id="base-label">OpenAI-compatible base URL</span><input name="base" value="https://api.openai.com/v1" type="url" required autocomplete="off"></label>
+          <div class="pair"><label><span id="model-label">Chat model</span><input name="model" required placeholder="gpt-4o-mini"></label>
+          <label><span id="embedding-label">Embedding model</span><input name="embedding" required placeholder="text-embedding-3-small"></label></div>
+          <label><span id="key-label">API key</span><input name="key" type="password" autocomplete="off"></label>
+          <p class="fine" id="service-note">Your provider receives dialogue and character context and may charge your account. The key stays in this tab.</p>
+          <button class="cta" id="online-start">Connect and play</button>
+        </form>
+      </details>
+      <div id="progress-wrap" hidden><progress id="progress" max="1"></progress></div>
+      <p id="start-status" class="status" role="status"></p><button id="cancel-start" hidden>Cancel</button>
+    </section>
+  </div>
+  <div id="play" class="stage" hidden>
+    <section class="card transcript"><div class="row"><h2>Otto Weiss</h2><strong id="suspicion"></strong></div>
+      <div id="history" role="log"></div>
+      <form id="say"><label for="text" id="message-label">Your message</label><textarea id="text" maxlength="480" rows="2" required></textarea>
+        <div class="row actions"><span id="turn-status" class="status" role="status"></span><button class="cta" id="send">Send</button></div>
+      </form>
+    </section>
+  </div>
+  <div id="end" class="stage" hidden><section class="card ending"><h2 id="ended-title">Otto surrendered.</h2><p id="ended-text"></p><button class="cta" id="restart">Play again</button></section></div>
+</main>
+<script type="module" src="game.js"></script></body></html>
