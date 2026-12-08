@@ -50,13 +50,30 @@ function sprite(n, x, y, sx = 1, sy = 1, angle = 0) {
   ctx.drawImage(images.get(n), -s.ox, -s.oy); ctx.restore();
 }
 function story() { return (room === "rOpening" ? game.opening : game.interview)[nodeId]; }
-function enter(roomId) {
+const roomPack = {rOpening:"opening",rInvestigation:"scene",rCaseReview:"board",rInterrogation:"witness",rEnd:"witness"};
+const pendingPacks = new Map(), readyPacks = new Set();
+let loading = false;
+function loadError(retry) {
+  loadMessage.hidden = false;
+  loadMessage.replaceChildren("The connection was interrupted. ");
+  const b = element("button", "", "Retry", loadMessage); b.onclick = retry;
+}
+async function enter(roomId) {
+  const pack = roomPack[roomId];
+  if (!readyPacks.has(pack)) {
+    loading = true; controls.replaceChildren(); loadMessage.hidden = false; loadMessage.textContent = "Opening the case…";
+    try { await loadPack(pack); }
+    catch { loadError(() => enter(roomId)); return; }
+    loading = false; loadMessage.hidden = true;
+  }
   room = roomId; drag = null; notebookDrag = null; notesOpen = false; confirmed = false; hover = -1;
   feedback = ""; clearTimeout(feedbackTimer); modal = null; choosing = false;
   if (room === "rInterrogation" || room === "rOpening") beginNode("root");
   else if (tutorials[room] && !visited.has(room)) openText(tutorials[room]);
   else render();
   visited.add(room);
+  if (room==="rInvestigation") loadPack("board").catch(()=>{});
+  if (room==="rCaseReview") loadPack("witness").catch(()=>{});
 }
 function openText(lines) { modal = {lines, at:0}; render(); }
 function advanceModal() {
@@ -218,7 +235,7 @@ function render() {
   hotspot("Help",1793,24,109,107,()=>openText(tutorials[room]));
   if(feedback){const box=element("div","",feedback);box.id="feedback";box.setAttribute("role","status");}
 }
-function canPick(){return !modal && (room==="rInvestigation"||room==="rCaseReview");}
+function canPick(){return !loading && !modal && (room==="rInvestigation"||room==="rCaseReview");}
 stage.addEventListener("pointerdown",event=>{
   if(!canPick() || event.target!==ctx.canvas || event.button!==0)return;
   const pos=point(event),item=hitClue(pos);if(!item)return;
@@ -257,14 +274,44 @@ window.addEventListener("keydown",e=>{
     const b=controls.querySelector(".advance");if(b){e.preventDefault();b.click();}
   }
 });
-async function start(){
-  const r=await fetch("case.json");if(!r.ok)throw Error("Case data unavailable");
-  game=await r.json();const clueSprites=new Set(game.rooms.rCaseReview.concat(game.rooms.rInvestigation).filter(i=>i.kind==="clue").map(i=>i.sprite));
-  await Promise.all(Object.keys(game.sprites).map(async n=>{
-    const img=new Image();img.src="art/"+n+".webp";await img.decode();images.set(n,img);
-    if(clueSprites.has(n)){const c=document.createElement("canvas");c.width=img.width;c.height=img.height;const g=c.getContext("2d");g.drawImage(img,0,0);const data=g.getImageData(0,0,c.width,c.height).data;
-      const mask=new Uint8Array(c.width*c.height);for(let i=0;i<mask.length;i++)mask[i]=data[i*4+3];masks.set(n,mask);}
-  }));
-  fit();loadMessage.hidden=true;enter("rOpening");
+async function fetchPart(url) {
+  for(let attempt=0;attempt<4;attempt++) {
+    try {
+      const res=await fetch(url,{signal:AbortSignal.timeout(25000)});
+      if(!res.ok)throw Error("Asset HTTP "+res.status);
+      return await res.text();
+    } catch(error) {
+      if(attempt===3)throw error;
+      await new Promise(resolve=>setTimeout(resolve,500*(attempt+1)));
+    }
+  }
 }
-start().catch(()=>{loadMessage.textContent="The case could not load. Refresh to try again.";});
+function loadPack(name) {
+  if(pendingPacks.has(name))return pendingPacks.get(name);
+  const counts={opening:2,scene:3,board:4,witness:1};
+  const promise=(async()=>{
+    const pieces=await Promise.all(Array.from({length:counts[name]},(_,i)=>fetchPart("art/"+name+"-"+i+".bin")));
+    const sprites=JSON.parse(pieces.join(""));
+    const clueSprites=new Set(game.rooms.rCaseReview.concat(game.rooms.rInvestigation).filter(i=>i.kind==="clue").map(i=>i.sprite));
+    await Promise.all(Object.entries(sprites).map(async ([n,bytes])=>{
+      const img=new Image();img.src="data:image/webp;base64,"+bytes;await img.decode();images.set(n,img);
+      if(clueSprites.has(n)){
+        const c=document.createElement("canvas");c.width=img.width;c.height=img.height;
+        const g=c.getContext("2d");g.drawImage(img,0,0);const data=g.getImageData(0,0,c.width,c.height).data;
+        const mask=new Uint8Array(c.width*c.height);for(let i=0;i<mask.length;i++)mask[i]=data[i*4+3];
+        masks.set(n,mask);
+      }
+    }));
+    readyPacks.add(name);
+  })();
+  pendingPacks.set(name,promise);
+  promise.catch(()=>pendingPacks.delete(name));return promise;
+}
+async function start(){
+  try {
+    loadMessage.textContent="Opening the case…";
+    game=JSON.parse(await fetchPart("case.json"));fit();await enter("rOpening");
+    if(readyPacks.has("opening"))loadPack("scene").catch(()=>{});
+  } catch {loadError(start);}
+}
+start();
