@@ -2,22 +2,31 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#101316">
 <title>TrenchWhisperer · Unity Web</title>
 <link rel="icon" href="data:,">
 <style>
   * {box-sizing:border-box}
-  html,body {height:100%; margin:0; background:#0c0e10; color:#efede7; font:15px/1.4 system-ui,sans-serif}
-  body {display:grid; place-items:center; overflow:hidden}
-  main {width:min(100%, calc((100dvh - 36px) * 16 / 9))}
-  #player {position:relative; width:100%; aspect-ratio:16/9; background:#121517}
+  html,body {height:100%; margin:0; background:#151612; color:#efede7; font:15px/1.4 system-ui,sans-serif; overflow:hidden}
+  main {position:fixed; inset-inline:0; top:var(--visual-top,0px); height:var(--screen-height,100dvh); padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); display:grid; grid-template-rows:minmax(0,1fr) auto auto; align-content:stretch; background:#151612}
+  #player {position:relative; width:100%; height:100%; min-height:0; max-width:calc(var(--screen-height,100dvh) * 1.92); margin:auto; background:#171a15}
   canvas {display:block; width:100%; height:100%; outline:0; touch-action:none}
   #loading {position:absolute; inset:0; display:grid; place-content:center; gap:.65rem; background:#141719; text-align:center}
   [hidden] {display:none!important}
   progress {width:min(60vw,15rem); accent-color:#c6a97b}
-  footer {display:flex; justify-content:space-between; align-items:center; padding:0 8px; height:36px; font-size:13px}
-  #model-note {opacity:.8; font-size:12px; text-align:center; padding:0 6px}
+  footer {display:flex; justify-content:space-between; align-items:center; padding:0 12px; min-height:34px; font-size:13px}
+  footer a,footer button {min-height:30px; display:inline-flex; align-items:center}
+  main[data-editing] footer {display:none}
+  main:fullscreen,main[data-immersive] {max-width:none; width:100%; height:var(--screen-height,100dvh)}
+  main[data-immersive] footer {position:absolute; right:4px; top:4px; padding:0}
+  main[data-immersive] footer a {display:none}
+  @media(max-width:900px),(pointer:coarse){#player {max-width:none}}
+  #touch-draft {position:absolute; opacity:0; padding:0; margin:0; border:0; touch-action:manipulation}
+  #typing {display:flex; align-items:stretch; gap:8px; padding:6px 9px; background:#34382c; border-top:1px solid #94815b}
+  #typing textarea {display:block; flex:1; min-width:0; padding:8px 10px; resize:none; border:1px solid #99865f; border-radius:3px; background:#f0e5cb; color:#28251b; font:17px/1.35 system-ui; outline-offset:1px}
+  #typing button {min-width:52px; padding:5px 10px; background:#554936; border-color:#ac986c; color:#fff0ce}
+  #typing button:disabled {opacity:.56}
   a,button {color:inherit}
   a {text-decoration:none}
   a:hover,a:focus-visible {text-decoration:underline}
@@ -26,24 +35,26 @@
 </style>
 </head>
 <body>
-<main>
+<main id="shell">
   <section id="player" aria-label="TrenchWhisperer">
     <canvas id="game" width="1920" height="1080" tabindex="0" aria-label="TrenchWhisperer Unity player"></canvas>
+    <button id="touch-draft" type="button" aria-label="Edit your reply" hidden></button>
     <div id="loading" role="status"><strong id="message">Loading TrenchWhisperer…</strong><progress id="progress" max="100" value="0" aria-label="Loading"></progress><span id="amount"></span><button id="retry" hidden>Retry</button></div>
   </section>
-  <footer><a id="back" href="../../project10.html">← Project</a><span id="model-note">Local AI · 458 MB on first play</span><button id="full" type="button" disabled>Fullscreen</button></footer>
+  <form id="typing" hidden><textarea id="draft" rows="2" aria-label="Your reply" placeholder="Your reply" enterkeyhint="send"></textarea><button id="send-draft" type="submit">Send</button><button id="hide-draft" type="button" aria-label="Hide keyboard">Hide</button></form>
+  <footer><a id="back" href="../../project10.html">← Project</a><button id="full" type="button" disabled>Fullscreen</button></footer>
 </main>
-<script src="unity-2b66e523dec3.loader.js"></script>
+<script src="unity-e2514b1fa996.loader.js"></script>
+<script src="touch-editor.js?v=ui2"></script>
 <script>
 'use strict';
-const config = {"company":"DefaultCompany","product":"LLMGame","version":"1.0","partSize":229376,"files":[{"key":"dataUrl","type":"application/octet-stream","gzip":true,"size":19357674,"prefix":"player/6b54668209c9a4cd55f6","hash":"6b54668209c9a4cd55f697f194f41b6fb2888fcfeb32bade650a52c98a2ed5b9"},{"key":"codeUrl","type":"application/wasm","gzip":true,"size":13666656,"prefix":"player/c632f73f8bb291c61926","hash":"c632f73f8bb291c619261eaa854943edb74b8b24b7783e218eb3e740ecdd2220"},{"key":"frameworkUrl","type":"text/javascript","gzip":true,"size":87585,"prefix":"player/42d2d449982897603aa0","hash":"42d2d449982897603aa0fc0bf2eaf0b16eb423265a44715daf1a5029a74dc15a"}]};
+const config = {"company":"DefaultCompany","product":"LLMGame","version":"1.0","partSize":229376,"files":[{"key":"dataUrl","type":"application/octet-stream","gzip":true,"size":26912523,"prefix":"player/6e53e55142a6194e4c65","hash":"6e53e55142a6194e4c6577c91bb9728c84553e2a24deb37a6a18c06f6d4a550b"},{"key":"codeUrl","type":"application/wasm","gzip":true,"size":13700318,"prefix":"player/9745a31ae67339d1d5d4","hash":"9745a31ae67339d1d5d44ce156654898ddba51c0bc15f79c784b1ffb982850c6"},{"key":"frameworkUrl","type":"text/javascript","gzip":true,"size":87837,"prefix":"player/83953352b0004e622b17","hash":"83953352b0004e622b1733691a56fd0155e22093dc01c09a3ad64133e4b161c0"}]};
 let language = navigator.language;
 try {language = localStorage.getItem('site-language') || language;} catch {}
 const zh = language.toLowerCase().startsWith('zh');
 const display = (en,cn) => zh ? cn : en;
 const get = id => document.getElementById(id);
 document.documentElement.lang = zh ? 'zh-Hans' : 'en';
-get('model-note').textContent = display('Local AI · 458 MB on first play','本地 AI · 首次游玩需下载约 458 MB');
 get('back').textContent = display('← Project','← 作品介绍');
 get('full').textContent = display('Fullscreen','全屏');
 get('retry').textContent = display('Retry','重试');
@@ -58,7 +69,7 @@ function fail(error) {
 window.TrenchLocalAI = {
   async request(...args) {
     const initial=this;
-    await import('./ai/model-service.js?v=threaded1');
+    await import('./ai/model-service.js?v=ui2');
     if (initial===window.TrenchLocalAI) throw Error('Model bridge did not start. Reload to retry.');
     return window.TrenchLocalAI.request(...args);
   }
@@ -96,7 +107,7 @@ async function launch() {
   }
   await Promise.all(Array.from({length:5},download));
   const options={companyName:config.company,productName:config.product,productVersion:config.version,
-    matchWebGLToCanvasSize:false,streamingAssetsUrl:'StreamingAssets',autoSyncPersistentDataPath:true,
+    matchWebGLToCanvasSize:true,devicePixelRatio:Math.min(window.devicePixelRatio || 1,2),streamingAssetsUrl:'StreamingAssets',autoSyncPersistentDataPath:true,
     cacheControl:()=> 'no-store',showBanner:(msg,kind)=>{if(kind==='error')fail(msg);else console.warn(msg);}
   };
   for(const file of config.files) {
@@ -112,7 +123,21 @@ async function launch() {
   const unity=await createUnityInstance(canvas,options,value=>update(87+13*value));
   if(!get('retry').hidden)return;
   get('loading').hidden=true;get('full').disabled=false;
-  get('full').onclick=()=>unity.SetFullscreen(1);
+  window.TrenchDraftEditor.attach(unity,zh);
+  const shell=get('shell');
+  function fullscreenLabel() {
+    const active=document.fullscreenElement || shell.hasAttribute('data-immersive');
+    get('full').textContent=active ? display('Exit fullscreen','退出全屏') : display('Fullscreen','全屏');
+  }
+  get('full').onclick=async()=>{
+    try {
+      if(document.fullscreenElement) await document.exitFullscreen();
+      else if(shell.requestFullscreen) await shell.requestFullscreen();
+      else shell.toggleAttribute('data-immersive');
+    } catch {shell.toggleAttribute('data-immersive');}
+    fullscreenLabel();
+  };
+  document.addEventListener('fullscreenchange',fullscreenLabel);
   canvas.focus({preventScroll:true});
 }
 // Static hosts can grant WASM threads to just this game through a scoped worker.

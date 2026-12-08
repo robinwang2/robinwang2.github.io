@@ -24,6 +24,27 @@ function progress(value, message) {
   window.dispatchEvent(new CustomEvent("trench-model-progress", {detail: {progress: value, message}}));
 }
 
+function weightPartKey(model, start, end) {
+  return new URL(model.hash + "/" + start + "-" + end, cacheRoot);
+}
+
+// Read only the keys for ranges that passed the download size check, without
+// loading hundreds of megabytes merely to draw the title screen.
+async function cachedWeightBytes() {
+  let cachedBytes = 0;
+  try {
+    const cache = await caches.open(cacheName);
+    const keys = new Set((await cache.keys()).map(request => request.url));
+    for (const model of Object.values(models)) {
+      for (let start = 0; start < model.size; start += chunkSize) {
+        const end = Math.min(start + chunkSize, model.size) - 1;
+        if (keys.has(weightPartKey(model, start, end).href)) cachedBytes += end - start + 1;
+      }
+    }
+  } catch { /* The runtime can still work without persistent storage. */ }
+  return {cachedBytes, totalBytes};
+}
+
 async function fetchPart(url, size, signal, headers) {
   for (let attempt = 0; attempt < 4; attempt++) {
     signal.throwIfAborted();
@@ -55,7 +76,7 @@ async function loadWeights(model, onPart, signal) {
       signal.throwIfAborted();
       const i = next++, start = i * chunkSize, end = Math.min(start + chunkSize, model.size) - 1;
       const size = end - start + 1;
-      const key = new URL(model.hash + "/" + start + "-" + end, cacheRoot);
+      const key = weightPartKey(model, start, end);
       let part;
       try {part = await (await cache?.match(key))?.blob();} catch {}
       if (part?.size !== size) {
@@ -237,6 +258,7 @@ async function fitPrompt(engine, payload, signal) {
 export async function request(json, onPartialText, signal) {
   signal?.throwIfAborted();
   const payload = JSON.parse(json);
+  if (payload.op === "cache") return JSON.stringify(await cachedWeightBytes());
   if (!["ready", "embedding", "completion", "chat"].includes(payload.op)) throw Error("Unknown model operation.");
   const engines = await ready();
   signal?.throwIfAborted();
