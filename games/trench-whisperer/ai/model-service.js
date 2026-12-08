@@ -71,9 +71,35 @@ async function loadWeights(model, onPart, signal) {
 }
 
 let readyPromise;
+
+function deadline(operation, milliseconds) {
+  let timer;
+  return Promise.race([operation,new Promise((_,reject)=>{
+    timer=setTimeout(()=>reject(Error("Threaded model initialization timed out.")),milliseconds);
+  })]).finally(()=>clearTimeout(timer));
+}
+
+async function threadedWasmURL(signal) {
+  const sizes = [547264,547264,547264,547262];
+  const timeout = AbortSignal.any([signal, AbortSignal.timeout(12000)]);
+  const parts = await Promise.all(sizes.map(async (size, i) => {
+    const resource = new URL("./vendor/wllama-mt-" + i + ".bin", import.meta.url);
+    const response = await fetch(resource, {signal:timeout});
+    if (!response.ok) throw Error("The threaded WASM could not be downloaded.");
+    const part = await response.blob();
+    if (part.size !== size) throw Error("Incomplete threaded WASM.");
+    return part;
+  }));
+  const wasm = new Blob(parts,{type:"application/wasm"});
+  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256",await wasm.arrayBuffer()));
+  if (Array.from(digest,x=>x.toString(16).padStart(2,"0")).join("") !== "c700d3d40bf9055c02a3184f9fea421fa0cbff0ecdae9b6c824e889d5a87da9e")
+    throw Error("Invalid threaded WASM.");
+  return URL.createObjectURL(wasm);
+}
+
 async function loadModels() {
   const controller = new AbortController(), signal = controller.signal;
-  let chat, embedding, wasmUrl, loaded = 0;
+  let chat, embedding, wasmUrl, threadedUrl, loaded = 0;
   try {
     progress(0, "Loading Qwen and BGE (458 MB on first use)");
     function onPart(size, name) {
@@ -85,13 +111,35 @@ async function loadModels() {
     progress(null, "Starting the models…");
     const wasmParts = await Promise.all(runtimeFiles.map(url => fetchPart(url, 539685, signal)));
     wasmUrl = URL.createObjectURL(new Blob(wasmParts, {type:"application/wasm"}));
-    function runtime() {
-      return new Wllama({"single-thread/wllama.wasm": wasmUrl}, {suppressNativeLog: true,
+    function runtime(multi) {
+      const paths = {"single-thread/wllama.wasm": wasmUrl};
+      if (multi) paths["multi-thread/wllama.wasm"] = multi;
+      return new Wllama(paths, {suppressNativeLog: true,
         logger: {debug(){}, log(){}, warn: console.warn, error: console.error}});
     }
-    chat = runtime();
+    const threads = globalThis.crossOriginIsolated && typeof SharedArrayBuffer !== "undefined"
+      ? Math.min(4, Math.floor((navigator.hardwareConcurrency || 1) / 2)) : 1;
+    const chatOptions = {n_ctx: chatContext,n_batch:192};
+    if (threads > 1) {
+      try {
+        threadedUrl = await threadedWasmURL(signal);
+        chat = runtime(threadedUrl);
+        await deadline(chat.loadModel([chatWeights],{...chatOptions,n_threads:threads}),30000);
+      } catch (error) {
+        console.warn("Threaded model initialization failed, switching to one thread.", error);
+        if (chat) {
+          try {await deadline(chat.exit(),1500);}
+          catch {chat.proxy?.worker?.terminate();}
+        }
+        chat = undefined;
+      }
+    }
+    if (!chat) {
+      chat = runtime();
+      await chat.loadModel([chatWeights], {...chatOptions,n_threads:1});
+    }
+    console.info("Qwen worker threads:",chat.getNumThreads());
     embedding = runtime();
-    await chat.loadModel([chatWeights], {n_ctx: chatContext, n_batch: 192, n_threads: 1});
     await embedding.loadModel([encoderWeights],
       {n_ctx: 512, n_batch: 512, n_threads: 1, embeddings: true, pooling_type: "LLAMA_POOLING_TYPE_CLS"});
     progress(1, "Ready");
@@ -103,6 +151,7 @@ async function loadModels() {
     throw error;
   } finally {
     if (wasmUrl) URL.revokeObjectURL(wasmUrl);
+    if (threadedUrl) URL.revokeObjectURL(threadedUrl);
   }
 }
 

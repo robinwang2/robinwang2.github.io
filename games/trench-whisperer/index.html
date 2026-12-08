@@ -58,7 +58,7 @@ function fail(error) {
 window.TrenchLocalAI = {
   async request(...args) {
     const initial=this;
-    await import('./ai/model-service.js?v=unity1');
+    await import('./ai/model-service.js?v=threaded1');
     if (initial===window.TrenchLocalAI) throw Error('Model bridge did not start. Reload to retry.');
     return window.TrenchLocalAI.request(...args);
   }
@@ -115,7 +115,33 @@ async function launch() {
   get('full').onclick=()=>unity.SetFullscreen(1);
   canvas.focus({preventScroll:true});
 }
-launch().catch(fail);
+// Static hosts can grant WASM threads to just this game through a scoped worker.
+// Start the ordinary player on unsupported clients or if setup takes over two seconds.
+async function startPlayer() {
+  try {
+  const sw = navigator.serviceWorker;
+  if (!globalThis.crossOriginIsolated && sw && window.top===window && navigator.hardwareConcurrency>=4) {
+    const worker = new URL('./isolate-game-sw.js', location.href);
+    const scope = new URL('./', worker);
+    const key = 'trench-ai-isolation:' + scope.pathname;
+      if (!sessionStorage.getItem(key)) {
+        sessionStorage.setItem(key,'1');
+        const controlled = async () => {
+          await sw.register(worker,{scope:scope.pathname});
+          for (let i=0;i<20;i++) {
+            if (sw.controller?.scriptURL===worker.href) return true;
+            await new Promise(resolve=>setTimeout(resolve,50));
+          }
+          return false;
+        };
+        const ok=await Promise.race([controlled(),new Promise(resolve=>setTimeout(()=>resolve(false),2000))]);
+        if (ok) {location.reload();return;}
+      }
+  }
+  } catch {}
+  await launch();
+}
+startPlayer().catch(fail);
 </script>
 </body>
 </html>
