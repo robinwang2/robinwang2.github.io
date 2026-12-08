@@ -9,13 +9,6 @@
         download: true
       },
       {
-        id: 'project5',
-        page: 'project5.html',
-        image: 'images/project5.jpg',
-        actionHref: 'https://igme-202-2241.github.io/202-work-robinwang2/Project_04/',
-        external: true
-      },
-      {
         id: 'project7',
         page: 'project7.html',
         image: 'images/project7.png',
@@ -68,12 +61,6 @@
             description: 'Dualing Driver is an arcade-style multiplayer shooter focused on fast-paced combat and precise bullet control. I was responsible for implementing and tuning the core movement and combat systems. By improving hit detection and gameplay feedback, I strengthened combat readability and input responsiveness, while also contributing to map pacing and match-length balance.',
             action: 'Download Build',
             skills: ['Unity (C#)', 'Player control systems', 'Combat feedback optimization', 'Multiplayer balance design', 'Rapid prototyping']
-          },
-          project5: {
-            title: 'Auto Robot',
-            description: 'Auto Robot is an RTS-inspired survival strategy game in which players plan robot paths for resource collection and risk avoidance. I designed and implemented an AI behavior system based on a finite state machine, allowing the robot to make decisions in a dynamic environment. I also iterated on the onboarding flow to reduce the learning curve and improve the first-time player experience.',
-            action: 'Play Online',
-            skills: ['Unity (C#)', 'AI finite state machines (FSM)', 'Pathing and behavior logic', 'Systems iteration design', 'Onboarding optimization']
           },
           project7: {
             title: 'There Are No Flowers',
@@ -133,12 +120,6 @@
             description: 'ãææé©¾é©¶åãæ¯ä¸æ¬¾è¡æºé£æ ¼çå¤äººå°å»æ¸¸æï¼ä¸æ³¨äºå¿«èå¥ææä¸ç²¾åå­å¼¹æ§å¶ãæè´è´£æ ¸å¿ç§»å¨ä¸ææç³»ç»çå®ç°åè°ä¼ï¼éè¿ä¼åå½ä¸­å¤å®ä¸åé¦ï¼æé«äºææå¯è¯»æ§åæä½ååºã',
             action: 'ä¸è½½æ¸¸æ',
             skills: ['Unity (C#)', 'ç©å®¶æ§å¶ç³»ç»', 'ææåé¦ä¼å', 'å¤äººå¹³è¡¡è®¾è®¡', 'å¿«éååå¼å']
-          },
-          project5: {
-            title: 'èªå¨æºå¨äºº',
-            description: 'ãèªå¨æºå¨äººãæ¯ä¸æ¬¾å RTS å¯åççå­ç­ç¥æ¸¸æãç©å®¶éè¿è§åæºå¨äººè·¯å¾è¿è¡èµæºæ¶éä¸é£é©è§é¿ãæè®¾è®¡å¹¶å®ç°äºåºäºç¶ææºç AI è¡ä¸ºç³»ç»ï¼å¹¶ä¼åäºæ°æå¼å¯¼ä½éªã',
-            action: 'å¨çº¿ä½éª',
-            skills: ['Unity (C#)', 'AI ç¶ææº (FSM)', 'è·¯å¾ä¸è¡ä¸ºé»è¾', 'ç³»ç»è¿­ä»£è®¾è®¡', 'æ°æå¼å¯¼ä¼å']
           },
           project7: {
             title: 'æ°´åµä¹å¢ - æ è±',

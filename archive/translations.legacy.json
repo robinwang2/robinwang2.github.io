@@ -30,12 +30,6 @@
         "action": "Download Build",
         "skills": ["Unity (C#)", "Player control systems", "Combat feedback optimization", "Multiplayer balance design", "Rapid prototyping"]
       },
-      "project5": {
-        "title": "Auto Robot",
-        "description": "Auto Robot is an RTS-inspired survival strategy game in which players plan robot paths for resource collection and risk avoidance. I designed and implemented an AI behavior system based on a finite state machine, allowing the robot to make decisions in a dynamic environment. I also iterated on the onboarding flow to reduce the learning curve and improve the first-time player experience.",
-        "action": "Play Online",
-        "skills": ["Unity (C#)", "AI finite state machines (FSM)", "Pathing and behavior logic", "Systems iteration design", "Onboarding optimization"]
-      },
       "project7": {
         "title": "There Are No Flowers",
         "description": "There Are No Flowers On The Graves Of Sailors is an original tabletop strategy game centered on ship-to-ship combat. As a system and numerical designer, I designed ship attributes, skill effects, combat values, and helped restructure the rules when early tests showed that the first version was too complex for new players. Through repeated playtests, rule rewrites, and balance iteration, the revised version reduced the average rules-learning time by nearly 20 minutes while preserving hidden information, unit variety, and dice-driven uncertainty.",
@@ -94,12 +88,6 @@
         "description": "《斗杀驾驶员》是一款街机风格的多人射击游戏，专注于快节奏和子弹控制。项目强调响应式移动、战斗可读性和短对局中的地图流平衡。",
         "action": "下载压缩包",
         "skills": ["Unity (C#)", "多人游戏平衡", "战斗反馈调试", "快速原型化"]
-      },
-      "project5": {
-        "title": "自动机器人",
-        "description": "《自动机器人》是一款小型的RTS启发式生存游戏，玩家路由机器人收集硬币、躲避威胁并在压力下优化决策。",
-        "action": "在线体验",
-        "skills": ["游戏玩法脚本", "AI行为设置", "状态机设计", "用户体验入门迭代"]
       },
       "project7": {
         "title": "没有花的地方",
