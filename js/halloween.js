@@ -53,6 +53,18 @@
     document.querySelector('#archive-description').textContent = [text.description, text.note].filter(Boolean).join(' ');
     document.querySelector('#archive-category').textContent = text.skills[0];
     document.querySelector('#archive-link').href = project.page;
+    const play = document.querySelector('#archive-play');
+    if (project.playable) {
+      play.href = project.actionHref;
+      play.textContent = text.action;
+      play.style.display = '';
+      play.hidden = false;
+    } else {
+      play.hidden = true;
+      play.style.display = 'none';
+      play.removeAttribute('href');
+      play.textContent = '';
+    }
     document.querySelector('#archive-skills').replaceChildren(...text.skills.slice(1,4).map(skill => { const span = document.createElement('span'); span.textContent = skill; return span; }));
     const panel = document.querySelector('#archive-panel'); panel.setAttribute('aria-labelledby', `file-tab-${selected}`);
     if (animate && motion && !matchMedia('(prefers-reduced-motion: reduce)').matches) panel.animate([{opacity:.3,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}], {duration:380,easing:'ease-out'});
