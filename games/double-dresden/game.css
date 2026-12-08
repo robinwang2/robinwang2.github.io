@@ -1,4 +1,4 @@
-@font-face{font-family:Case;src:url(art/Corethan.otf) format("opentype");font-display:swap}
+@font-face{font-family:Case;src:url(art/Corethan.woff2) format("woff2");font-display:swap}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#0c1017;color:#f3efe8;color-scheme:dark}
 body{display:flex;flex-direction:column;font:15px/1.35 system-ui,sans-serif}

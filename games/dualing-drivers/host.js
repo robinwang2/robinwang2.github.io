@@ -1,6 +1,16 @@
 function showGameError(error) {
     console.error(error);
-    document.getElementById("message").textContent = "The game could not start. Reload the page in a WebGL-capable browser.";
+    const chinese = document.documentElement.lang.startsWith("zh");
+    const message = document.getElementById("message");
+    if (error && error.name === "GameDataError") {
+        message.textContent = chinese ? "游戏资源下载中断。" : "The game download was interrupted. ";
+    } else {
+        message.textContent = chinese ? "游戏启动失败。" : "The game could not start. ";
+    }
+    const retry = document.createElement("button");
+    retry.textContent = chinese ? "重新加载" : "Reload";
+    retry.onclick = () => location.reload();
+    message.append(retry);
 }
 function initRenderJS(instance) {
     const canvas = document.getElementById("theCanvas");
