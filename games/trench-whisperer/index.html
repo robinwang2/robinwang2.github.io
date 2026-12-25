@@ -33,6 +33,7 @@
   button {background:#292c30;border:1px solid #696969;border-radius:4px;padding:.2em .7em;cursor:pointer}
   #retry {justify-self:center}
 </style>
+<link rel="stylesheet" href="../../css/icons.css?v=20261225">
 </head>
 <body>
 <main id="shell">
@@ -42,7 +43,7 @@
     <div id="loading" role="status"><strong id="message">Loading TrenchWhisperer…</strong><progress id="progress" max="100" value="0" aria-label="Loading"></progress><span id="amount"></span><button id="retry" hidden>Retry</button></div>
   </section>
   <form id="typing" hidden><textarea id="draft" rows="2" aria-label="Your reply" placeholder="Your reply" enterkeyhint="send"></textarea><button id="send-draft" type="submit">Send</button><button id="hide-draft" type="button" aria-label="Hide keyboard">Hide</button></form>
-  <footer><a id="back" href="../../project10.html">← Project</a><button id="full" type="button" disabled>Fullscreen</button></footer>
+  <footer><a class="ui-back" id="back" href="../../project10.html">Project</a><button id="full" type="button" disabled>Fullscreen</button></footer>
 </main>
 <script src="unity-e2514b1fa996.loader.js"></script>
 <script src="touch-editor.js?v=ui2"></script>
@@ -55,7 +56,7 @@ const zh = language.toLowerCase().startsWith('zh');
 const display = (en,cn) => zh ? cn : en;
 const get = id => document.getElementById(id);
 document.documentElement.lang = zh ? 'zh-Hans' : 'en';
-get('back').textContent = display('← Project','← 作品介绍');
+get('back').textContent = display('Project','作品介绍');
 get('full').textContent = display('Fullscreen','全屏');
 get('retry').textContent = display('Retry','重试');
 get('retry').onclick = () => location.reload();

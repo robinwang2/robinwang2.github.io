@@ -1,0 +1,29 @@
+/* Monochrome SVG masks follow text color in both themes. */
+.ui-icon, .ui-back::before, .project-back-link[data-i18n="projects.back"]::before,
+.blog-read-link::after, .ui-continue::after, .ui-repeat::after, #clash-warning:not(:empty)::before {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex: none;
+  vertical-align: -.14em;
+  background-color: currentColor;
+  -webkit-mask: var(--glyph, url("../images/ui/arrow.svg")) center / contain no-repeat;
+  mask: var(--glyph, url("../images/ui/arrow.svg")) center / contain no-repeat;
+}
+.ui-icon[hidden] {display:none}
+.ui-out, .blog-read-link::after {--glyph:url("../images/ui/out.svg")}
+.ui-up {transform:rotate(-90deg)}
+.ui-down {transform:rotate(90deg)}
+.ui-back::before, .project-back-link[data-i18n="projects.back"]::before {transform:rotate(180deg);margin-right:.45em}
+.blog-read-link::after, .ui-continue::after, .ui-repeat::after {margin-left:.4em}
+.ui-repeat::after {--glyph:url("../images/ui/repeat.svg")}
+.ui-theme {--glyph:url("../images/ui/theme.svg")}
+.ui-chevron {--glyph:url("../images/ui/chevron.svg")}
+.ui-moon {--glyph:url("../images/ui/moon.svg")}
+.ui-check {--glyph:url("../images/ui/check.svg");font-size:17px}
+#clash-warning:not(:empty)::before {--glyph:url("../images/ui/warning.svg");margin-right:.45em}
+.style-picker[open] .ui-chevron, .playtime .style-picker:not([open]) .ui-chevron {transform:rotate(180deg)}
+.playtime .style-picker[open] .ui-chevron {transform:none}
+.contact-arrow .ui-icon {display:block}
+.about-doodle .ui-icon {font-size:36px}

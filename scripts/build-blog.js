@@ -4,7 +4,7 @@ const path = require('path');
 const rootDir = path.resolve(__dirname, '..');
 const postsDir = path.join(rootDir, 'posts');
 const outputDir = path.join(rootDir, 'blog');
-const assetVersion = '20261029-design';
+const assetVersion = '20261225-icons';
 const languages = {
   zh: {
     label: '中文',
@@ -310,7 +310,8 @@ const pageShell = ({ title, htmlLang, bodyClass, stylesheetHref, content, descri
     <link rel="stylesheet" href="${stylesheetHref.replace('styles.css', 'theme.css')}?v=${assetVersion}">
     <link rel="stylesheet" href="${stylesheetHref.replace('styles.css', 'halloween.css')}?v=${assetVersion}">
     <link rel="stylesheet" href="${stylesheetHref.replace('styles.css', 'style-menu.css')}?v=${assetVersion}">
-    <script src="${stylesheetHref.replace('css/styles.css', 'js/style-menu.js')}?v=20261029-fx4" defer></script>
+    <link rel="stylesheet" href="${stylesheetHref.replace('styles.css', 'icons.css')}?v=20261225">
+    <script src="${stylesheetHref.replace('css/styles.css', 'js/style-menu.js')}?v=${assetVersion}" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">

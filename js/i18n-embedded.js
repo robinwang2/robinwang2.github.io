@@ -67,7 +67,7 @@
         },
         projects: {
           title: 'Featured Projects',
-          back: '← Back to Projects',
+          back: 'Back to Projects',
           skillsTitle: 'technical skill:',
           embers: {
             title: 'Revolution in Embers',
@@ -140,7 +140,7 @@
         },
         projects: {
           title: '精选项目',
-          back: '← 返回项目',
+          back: '返回项目',
           skillsTitle: '技术技能:',
           embers: {
             title: '烬火革命',

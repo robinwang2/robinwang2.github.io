@@ -3,7 +3,7 @@
     const root = window.portfolioStyleRoot || new URL('../', document.currentScript?.src || location.href).href;
     const picker = document.createElement('details');
     picker.className = 'style-picker';
-    picker.innerHTML = '<summary><span aria-hidden="true">◐</span><span class="style-label"></span><span aria-hidden="true">⌃</span></summary><div class="style-options"><p class="style-heading"></p><button type="button" data-mode="main"><span class="style-swatch swatch-main" aria-hidden="true">Aa</span><span><strong></strong><small></small></span><span class="style-check" aria-hidden="true"></span></button><button type="button" data-mode="halloween"><span class="style-swatch swatch-halloween" aria-hidden="true">☾</span><span><strong></strong><small></small></span><span class="style-check" aria-hidden="true"></span></button><p class="style-remember"></p></div>';
+    picker.innerHTML = '<summary><span aria-hidden="true"><i class="ui-icon ui-theme" aria-hidden="true"></i></span><span class="style-label"></span><span aria-hidden="true"><i class="ui-icon ui-chevron" aria-hidden="true"></i></span></summary><div class="style-options"><p class="style-heading"></p><button type="button" data-mode="main"><span class="style-swatch swatch-main" aria-hidden="true">Aa</span><span><strong></strong><small></small></span><span class="style-check ui-icon ui-check" aria-hidden="true"></span></button><button type="button" data-mode="halloween"><span class="style-swatch swatch-halloween" aria-hidden="true"><i class="ui-icon ui-moon" aria-hidden="true"></i></span><span><strong></strong><small></small></span><span class="style-check ui-icon ui-check" aria-hidden="true"></span></button><p class="style-remember"></p></div>';
     document.body.append(picker);
     const update = () => {
       const zh = document.documentElement.lang.startsWith('zh');
@@ -17,7 +17,7 @@
         button.setAttribute('aria-pressed', String(selected));
         button.querySelector('strong').textContent = zh ? main ? '主风格' : '万圣节 · 午夜游乐档案' : main ? 'Original' : 'Halloween · Midnight Arcade';
         button.querySelector('small').textContent = zh ? main ? '暖白作品集 · 默认' : '夜游入口 · 作品档案柜' : main ? 'Warm editorial portfolio · Default' : 'Moonlit entrance · Interactive archive';
-        button.querySelector('.style-check').textContent = selected ? '✓' : '';
+        button.querySelector('.style-check').hidden = !selected;
       });
       document.querySelectorAll('a[href]').forEach(link => {
         const href = link.getAttribute('href');

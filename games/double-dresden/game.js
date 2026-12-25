@@ -181,10 +181,10 @@ function hotspot(label,x,y,w,h,onClick) {
   const el=element("button","hotspot");el.setAttribute("aria-label",label);el.title=label;
   Object.assign(el.style,{left:x+"px",top:y+"px",width:w+"px",height:h+"px"});el.onclick=onClick;return el;
 }
-function speech(text,speaker,action,label="Continue ▸") {
+function speech(text,speaker,action,label="Continue") {
   const b=element("button","advance");b.onclick=action;
   if(speaker)element("span","speaker",speaker.toUpperCase(),b);
-  element("span","speech",text,b);element("span","next",label,b);
+  element("span","speech",text,b);element("span",label==="Play again"?"next ui-repeat":"next ui-continue",label,b);
 }
 function toggleNotebook() {notesOpen=!notesOpen;render();}
 function notebook() {
@@ -208,7 +208,7 @@ function doContinue() {
 function render() {
   controls.replaceChildren();draw();stage.dataset.room=room;
   if(modal){speech(modal.lines[modal.at],"",advanceModal);return;}
-  if(room==="rEnd"){speech("This is the current end of the demo. Thank you for playtesting!","",()=>location.reload(),"Play again ↻");return;}
+  if(room==="rEnd"){speech("This is the current end of the demo. Thank you for playtesting!","",()=>location.reload(),"Play again");return;}
   if(choosing){
     story().followup.filter(f=>unlocked(f.requiredFact)).forEach((f,i)=>{
       const b=element("button","option",f.display);b.style.top=(142+100*i)+"px";b.onclick=()=>beginNode(f.ID);

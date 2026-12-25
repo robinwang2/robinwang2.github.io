@@ -32,7 +32,7 @@
       button.tabIndex = index === selected ? 0 : -1;
       const number = document.createElement('span'); number.className = 'tab-number'; number.textContent = String(index + 1).padStart(2, '0');
       const label = document.createElement('span'); label.className = 'tab-name'; label.textContent = text.title;
-      const arrow = document.createElement('span'); arrow.className = 'tab-arrow'; arrow.textContent = '↗'; arrow.setAttribute('aria-hidden', 'true');
+      const arrow = document.createElement('span'); arrow.className = 'tab-arrow ui-icon ui-out'; arrow.setAttribute('aria-hidden', 'true');
       button.append(number,label,arrow);
       button.addEventListener('click', () => { selected = index; render(true); document.querySelector(`#file-tab-${index}`).focus({preventScroll:true}); });
       button.addEventListener('keydown', event => {
